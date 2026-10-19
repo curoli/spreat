@@ -96,11 +96,20 @@
       .data(atomData, (atom) => atom.id);
 
     selection.exit().remove();
-    selection.enter().append("circle");
+    const atoms = selection
+      .enter()
+      .append("circle")
+      .attr("cx", (atom) => atom.x)
+      .attr("cy", (atom) => atom.y)
+      .attr("r", mergedOptions.atomRadius)
+      .attr("stroke", "#000000")
+      .attr("stroke-width", 1)
+      .attr("fill", (atom) => state.players[atom.owner].color)
+      .merge(selection)
+      .style("pointer-events", "none");
 
-    const transition = d3
-      .select(svg)
-      .selectAll("circle")
+    const transition = atoms
+      .interrupt()
       .transition()
       .duration(mergedOptions.duration)
       .attr("cx", (atom) => atom.x)
@@ -108,7 +117,6 @@
       .attr("r", mergedOptions.atomRadius)
       .attr("stroke", "#000000")
       .attr("stroke-width", 1)
-      .style("pointer-events", "none")
       .attr("fill", (atom) => state.players[atom.owner].color);
 
     return transition;

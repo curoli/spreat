@@ -52,10 +52,10 @@
 
     board
       .selectAll("polygon.spreat-field")
-      .on("click", function onClick(field) {
+      .on("click", function onClick(event, field) {
         handlers.onFieldClick(field.id);
       })
-      .on("mouseenter", function onMouseEnter(field) {
+      .on("mouseenter", function onMouseEnter(event, field) {
         handlers.onFieldHover(field.id);
       })
       .on("mouseleave", function onMouseLeave() {

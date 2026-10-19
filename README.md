@@ -38,7 +38,16 @@ Then open `http://localhost:8000/`.
 
 ## Run tests
 
-The rules engine test suite uses Node's built-in test runner.
+The test suite uses Node's built-in test runner. UI regression tests use
+LinkeDOM to exercise the bundled D3 library against an SVG DOM.
+Use Node.js 20.19 or newer:
+
+```bash
+npm ci
+npm test
+```
+
+The rules engine tests can also run without installing development dependencies:
 
 ```bash
 node --test test/rules.test.js
@@ -50,7 +59,19 @@ node --test test/rules.test.js
 - `src/game/` contains the pure board and rules logic.
 - `src/ui/` contains the D3-based rendering and interaction code.
 - `src/main.js` wires game state to the UI and serves as the browser entrypoint.
-- `public/javascripts/d3.js` is the bundled D3 dependency.
+- `public/javascripts/d3.min.js` is the bundled D3 7.9.0 dependency.
+
+## Dependencies
+
+D3 is pinned to [7.9.0](https://github.com/d3/d3/releases/tag/v7.9.0) and
+bundled locally so the game also works offline. The browser needs no package
+installation or build step. The distribution comes from
+`https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js`; its license is in
+`public/javascripts/d3.LICENSE`.
+
+When upgrading D3, replace the bundle and license together and run `npm test`.
+UI tests cover data joins, event arguments, and animation completion, which
+are particularly important when changing D3 versions.
 
 ## History
 

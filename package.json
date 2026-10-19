@@ -1,0 +1,14 @@
+{
+  "name": "spreat",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "devDependencies": {
+    "linkedom": "0.18.13"
+  }
+}

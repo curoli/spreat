@@ -250,29 +250,8 @@
       rosterElement.innerHTML = renderPlayerSummary(state);
     }
 
-    function waitForTransition(transition, fallbackDuration) {
-      return new Promise((resolve) => {
-        if (!transition || typeof transition.each !== "function") {
-          window.setTimeout(resolve, fallbackDuration);
-          return;
-        }
-
-        let resolved = false;
-        const finish = () => {
-          if (resolved) {
-            return;
-          }
-          resolved = true;
-          resolve();
-        };
-
-        transition.each("end", finish);
-        window.setTimeout(finish, fallbackDuration + 50);
-      });
-    }
-
     function render(options = {}) {
-      const duration = options.duration || 180;
+      const duration = options.duration ?? 180;
 
       svg.setAttribute(
         "width",
@@ -289,7 +268,7 @@
       const atomTransition = renderAtoms(svg, state, { duration });
       renderStatus();
       renderRoster();
-      return waitForTransition(atomTransition, duration);
+      return atomTransition.end().catch(() => {});
     }
 
     function playMove(fieldId) {
