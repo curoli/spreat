@@ -1,4 +1,4 @@
-# spreat
+# <img src="public/spreat.svg" width="40" height="40" alt="" /> Spreat
 
 Spreat is a static browser game prototype for a chain-reaction board game on a
 hexagonal grid.
