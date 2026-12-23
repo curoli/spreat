@@ -9,6 +9,6 @@
     "node": ">=20.19.0"
   },
   "devDependencies": {
-    "linkedom": "0.18.13"
+    "linkedom": "0.18.15"
   }
 }
