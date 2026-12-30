@@ -86,6 +86,12 @@ The `spreat-python` distribution exposes immutable game states, actual FIFO
 move traces and the same computer player as a native Python extension. See the
 [Python README](crates/spreat-python/README.md) for building and use.
 
+## Android and iPhone
+
+The shared Flutter app uses the same Rust engine, including exact FIFO
+animations and computer opponents. See the [mobile development guide](mobile/README.md)
+for local and simulator builds. Store releases and signing are separate.
+
 ## Dependencies
 
 D3 is pinned to [7.9.0](https://github.com/d3/d3/releases/tag/v7.9.0) and
