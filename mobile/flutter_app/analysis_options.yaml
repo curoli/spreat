@@ -1,0 +1,10 @@
+include: package:flutter_lints/flutter.yaml
+analyzer:
+  exclude:
+    - rust_builder/cargokit/**
+    - build/**
+    - android/**
+    - ios/**
+linter:
+  rules:
+    curly_braces_in_flow_control_structures: true
