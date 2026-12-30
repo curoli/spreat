@@ -61,6 +61,14 @@ node --test test/rules.test.js
 - `src/main.js` wires game state to the UI and serves as the browser entrypoint.
 - `public/javascripts/d3.min.js` is the bundled D3 7.9.0 dependency.
 
+## Rust rules engine
+
+`crates/spreat-core` is a dependency-free rules library. The actual move API
+preserves the browser's explosion order; the search API computes exact stable
+successors and reuses shared explosion waves. The existing browser remains
+unchanged. See [the Rust engine documentation](docs/rust-engine.md) for the
+API, mathematical reasoning, verification commands and benchmarks.
+
 ## Dependencies
 
 D3 is pinned to [7.9.0](https://github.com/d3/d3/releases/tag/v7.9.0) and
