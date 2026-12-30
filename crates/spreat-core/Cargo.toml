@@ -1,0 +1,12 @@
+[package]
+name = "spreat-core"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+description = "Pure Rust rules and exact move evaluation for the Spreat hexagonal board game"
+repository = "https://github.com/curoli/spreat"
+
+[[bench]]
+name = "successors"
+harness = false
