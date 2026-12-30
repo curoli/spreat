@@ -79,7 +79,9 @@ for usage and the reproducible strength trials.
 
 ## Terminal and Python
 
-Play locally: `cargo run --release -p spreat-cli`. See the
+Play from crates.io: `cargo install spreat-cli --locked` and then `spreat`.
+To try the latest source, run `cargo run --release -p spreat-cli` from the
+repository root on current `master`. See the
 [terminal game README](crates/spreat-cli/README.md) for all settings.
 
 The `spreat-python` distribution exposes immutable game states, actual FIFO

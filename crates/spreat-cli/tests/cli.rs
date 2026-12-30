@@ -123,3 +123,16 @@ fn invalid_config_rejected_without_game() {
     let output = successful(run(&["--help"], ""));
     assert!(output.contains("Usage: spreat"));
 }
+
+#[test]
+fn coordinate_input_preserves_numeric_fifo_trace() {
+    // Field IDs 0, 1 and 36 on radius 3 are a4, a5 and g4.
+    let output = successful(run(
+        &["--size", "3", "--players", "human,human", "--delay-ms", "0"],
+        "A4\na5\ng4\na5\na4\na5\na4\n",
+    ));
+    assert!(output.contains("Explosion 1: field 0 spreads to [1, 4, 5]."));
+    assert!(!output.contains("Explosion 2:"));
+    assert!(output.contains("1:1/4"));
+    assert!(output.contains("Player 1 wins after 7 moves!"));
+}
