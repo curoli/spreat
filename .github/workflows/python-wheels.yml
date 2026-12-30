@@ -1,0 +1,86 @@
+name: Python Wheels
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  wheels:
+    name: ${{ matrix.platform.target }} / stable ABI
+    runs-on: ${{ matrix.platform.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        platform:
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+          - os: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+          - os: windows-2022
+            target: x86_64-pc-windows-msvc
+          - os: macos-15-intel
+            target: x86_64-apple-darwin
+          - os: macos-15
+            target: aarch64-apple-darwin
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable action
+        with:
+          toolchain: '1.101.0'
+          targets: ${{ matrix.platform.target }}
+      - uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1
+        with:
+          maturin-version: v1.16.0
+          target: ${{ matrix.platform.target }}
+          manylinux: '2_28'
+          args: >-
+            --release --locked --manifest-path crates/spreat-python/Cargo.toml
+            --interpreter ${{ runner.os == 'Windows' && 'python' || 'python3.13' }} --out dist
+      - name: Test build interpreter
+        run: |
+          python -m pip install --no-index --find-links dist spreat-python
+          python -m unittest discover -s crates/spreat-python/tests -v
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.9'
+      - name: Test minimum stable ABI
+        run: |
+          python -m pip install --no-index --find-links dist spreat-python
+          python -m unittest discover -s crates/spreat-python/tests -v
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.15'
+      - name: Test same wheel in Python 3.15
+        run: |
+          python -m pip install --no-index --find-links dist spreat-python
+          python -m unittest discover -s crates/spreat-python/tests -v
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: python-package-${{ matrix.platform.target }}
+          path: dist/*.whl
+          if-no-files-found: error
+  sdist:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable action
+        with:
+          toolchain: '1.101.0'
+      - run: python -m pip install maturin==1.16.0
+      - run: maturin sdist --manifest-path crates/spreat-python/Cargo.toml --out dist
+      - run: python -m pip install --no-deps --no-build-isolation dist/*.tar.gz
+      - run: python -m unittest discover -s crates/spreat-python/tests -v
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: python-package-sdist
+          path: dist/*.tar.gz
+          if-no-files-found: error

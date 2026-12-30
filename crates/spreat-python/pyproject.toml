@@ -1,0 +1,31 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "spreat-python"
+version = "0.1.0"
+description = "Python bindings for the Spreat Rust game engine"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES"]
+authors = [{ name = "Oliver Ruebenacker" }]
+keywords = ["spreat", "board game", "game engine", "rust"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Rust",
+]
+
+[project.urls]
+Homepage = "https://github.com/curoli/spreat"
+Repository = "https://github.com/curoli/spreat"
+Issues = "https://github.com/curoli/spreat/issues"
+
+[tool.maturin]
+manifest-path = "Cargo.toml"
+module-name = "spreat"
+features = ["pyo3/extension-module"]
