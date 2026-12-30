@@ -51,3 +51,12 @@ python -m unittest discover -s crates/spreat-python/tests -v
 MIT license.
 
 The regular CPython extension uses the stable ABI from Python 3.9 onward; the same wheel is tested on 3.9, 3.13 and 3.15 in CI. Free-threaded Python wheels are not included.
+
+## Release procedure
+
+After review, use the `Publish Python package` workflow on `master` with the
+exact manifest version. The `pypi` environment must be restricted to `master`
+and the PyPI Trusted Publisher must be registered for `curoli/spreat`,
+`release-python.yml`, environment `pypi`, distribution `spreat-python`.
+The workflow builds and tests all distributions before requesting a scoped
+OIDC token, and does not publish on ordinary pushes or pull requests.
