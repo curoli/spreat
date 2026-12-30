@@ -1,3 +1,3 @@
 [workspace]
-members = ["crates/spreat-core"]
+members = ["crates/spreat-core", "crates/spreat-engine", "crates/spreat-cli", "crates/spreat-python"]
 resolver = "2"

@@ -249,7 +249,7 @@ fn legitimate_long_cascade_is_not_cut_off_at_700() {
     // A stable synthetic radius-seven diagram, intentionally not asserted
     // reachable from an empty board. On this diagram the old browser's
     // administrative cap interrupts a still-active cascade.
-    let raw = include_str!("../../../test/fixtures/long-cascade.txt");
+    let raw = include_str!("fixtures/long-cascade.txt");
     let mut nums = raw.split_whitespace().map(|n| n.parse::<u16>().unwrap());
     let root = usize::from(nums.next().unwrap());
     let enemy = usize::from(nums.next().unwrap());

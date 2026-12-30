@@ -1,0 +1,16 @@
+[package]
+name = "spreat-cli"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+description = "Play Spreat in the terminal with human and computer players"
+repository = "https://github.com/curoli/spreat"
+readme = "README.md"
+
+[[bin]]
+name = "spreat"
+path = "src/main.rs"
+
+[dependencies]
+spreat-engine = { path = "../spreat-engine", version = "0.1.0" }

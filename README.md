@@ -69,6 +69,23 @@ successors and reuses shared explosion waves. The existing browser remains
 unchanged. See [the Rust engine documentation](docs/rust-engine.md) for the
 API, mathematical reasoning, verification commands and benchmarks.
 
+## Computer player
+
+The `spreat-engine` crate provides deterministic Weak, Medium and Strong
+strategies, using iterative-depth alpha-beta search for two players and Max-n
+for multiplayer. It searches with the shared-wave API, then applies chosen
+moves through the FIFO API like any human move. See the [engine README](crates/spreat-engine/README.md)
+for usage and the reproducible strength trials.
+
+## Terminal and Python
+
+Play locally: `cargo run --release -p spreat-cli`. See the
+[terminal game README](crates/spreat-cli/README.md) for all settings.
+
+The `spreat-python` distribution exposes immutable game states, actual FIFO
+move traces and the same computer player as a native Python extension. See the
+[Python README](crates/spreat-python/README.md) for building and use.
+
 ## Dependencies
 
 D3 is pinned to [7.9.0](https://github.com/d3/d3/releases/tag/v7.9.0) and

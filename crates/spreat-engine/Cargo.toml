@@ -1,0 +1,15 @@
+[package]
+name = "spreat-engine"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+description = "Deterministic, budgeted computer player for the Spreat hexagonal game"
+repository = "https://github.com/curoli/spreat"
+
+[dependencies]
+spreat-core = { path = "../spreat-core", version = "0.1.0" }
+
+[[bench]]
+name = "selfplay"
+harness = false
